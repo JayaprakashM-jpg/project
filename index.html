@@ -1,0 +1,79 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Real-Time Stock Ticker</title>
+  <style>
+    body {
+      margin: 0;
+      font-family: Arial, sans-serif;
+      background-color: #f4f4f4;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      height: 100vh;
+    }
+    .ticker-container {
+      background-color: #1c1c1c;
+      color: #fff;
+      padding: 40px 60px;
+      border-radius: 15px;
+      text-align: center;
+      font-size: 2em;
+      box-shadow: 0 5px 15px rgba(0,0,0,0.3);
+      min-width: 500px;
+    }
+    .ticker-item {
+      margin: 15px 0;
+      display: block;
+      font-weight: bold;
+      transition: color 0.5s, transform 0.3s; /* smooth animation */
+    }
+    .price-up {
+      color: #4caf50;
+    }
+    .price-down {
+      color: #f44336;
+    }
+  </style>
+</head>
+<body>
+  <div class="ticker-container" id="ticker">
+    Loading stock data...
+  </div>
+
+  <script>
+    const stocks = [
+      { symbol: "AAPL", price: 175 },
+      { symbol: "GOOGL", price: 2800 },
+      { symbol: "MSFT", price: 310 },
+      { symbol: "AMZN", price: 3400 },
+      { symbol: "TSLA", price: 900 }
+    ];
+
+    const tickerElement = document.getElementById("ticker");
+
+    function updatePrices() {
+      stocks.forEach(stock => {
+        // Randomly simulate price changes
+        const change = (Math.random() * 10 - 5).toFixed(2);
+        const newPrice = (parseFloat(stock.price) + parseFloat(change)).toFixed(2);
+        stock.change = change;
+        stock.price = newPrice;
+      });
+
+      // Render the stocks
+      tickerElement.innerHTML = stocks.map(stock => {
+        const changeClass = stock.change >= 0 ? "price-up" : "price-down";
+        const sign = stock.change >= 0 ? "+" : "";
+        return `<span class="ticker-item ${changeClass}">${stock.symbol}: $${stock.price} (${sign}${stock.change})</span>`;
+      }).join("");
+    }
+
+    // Update prices every 1 second for real-time feel
+    updatePrices();
+    setInterval(updatePrices, 1000);
+  </script>
+</body>
+</html>
